@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Video Grabber — choose a folder</title>
+<link rel="stylesheet" href="popup.css">
+<script src="look.js"></script>
+</head>
+<body class="folder-window">
+<div class="fw">
+  <div class="head"><img src="icons/icon48.png" alt=""><b>Video Grabber</b></div>
+  <h3 id="fwTitle">Where should the videos be saved?</h3>
+  <p id="fwText" class="muted">Choose a folder. Chrome then asks whether Video Grabber may save into it — choose “Allow on every visit” if it's offered.</p>
+  <div class="fw-buttons">
+    <button id="fwCancel" class="btn">Cancel</button>
+    <button id="fwChoose" class="btn primary">Choose folder…</button>
+  </div>
+</div>
+<script src="folder-store.js"></script>
+<script src="folder.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Video Grabber</title>
+<link rel="stylesheet" href="grabber.css">
+<script src="look.js"></script>
+</head>
+<body>
+<header class="top">
+  <img src="icons/icon48.png" alt=""><b>Video Grabber</b>
+  <span class="credit">by <a href="https://github.com/ShaonDey" target="_blank" rel="noopener">Shaon Dey</a></span>
+  <span class="spacer"></span>
+  <button id="look" class="look" title="Switch to the light look"><i></i></button>
+</header>
+
+<div class="linkrow">
+  <div class="field">
+    <div id="crumb" class="crumb" title="Click to change the link" hidden></div>
+    <input id="link" type="url" placeholder="Paste a link to a page with videos (for example a folder listing)">
+    <button id="editLink" class="edit" hidden>✎ Edit link</button>
+  </div>
+  <button id="find" class="btn">Find videos</button>
+</div>
+<div id="message" class="message" hidden></div>
+
+<div class="body">
+  <main class="list" id="list">
+    <div class="cols"><span class="c-check"><input type="checkbox" id="selectAll" class="pick" title="Tick or untick all" hidden></span><span></span><span>Name</span><span class="c-prog">Progress</span><span class="c-date">Last modified</span><span class="c-size">Size</span></div>
+    <div id="rows"></div>
+    <div id="empty" class="empty">
+      <div class="film"><i></i></div>
+      <h2>Paste a link and press “Find videos”</h2>
+      <p>Tick the videos you want and press Download. You'll be asked which folder to save into, then they download one after another until all are done.</p>
+      <p>Keep this tab open while it works. Paused downloads carry on where they left off.</p>
+    </div>
+  </main>
+
+  <aside class="side">
+    <h4>Selected</h4>
+    <div><span class="big-num" id="selCount">0</span> <span class="muted" id="selOf">of 0 videos</span></div>
+
+    <h4>Quick pick</h4>
+    <div class="chips">
+      <button class="chip" id="pickAll" title="Tick every video">All</button>
+      <button class="chip" id="pickNone" title="Untick every video">None</button>
+      <button class="chip" id="pickNew" title="Tick the videos that aren't in your last folder yet">Not downloaded yet</button>
+      <button class="chip" id="pickRange" title="Tick a range of episodes">Episodes…</button>
+    </div>
+    <div id="rangeBox" class="range" hidden>
+      <label>From <input id="rangeFrom" type="number" min="1" value="1"></label>
+      <label>to <input id="rangeTo" type="number" min="1" value="1"></label>
+      <button id="rangeGo" class="btn small primary">Tick</button>
+    </div>
+
+    <h4>Save into</h4>
+    <div class="folder-line"><span class="fold"></span><span id="saveInto">Chosen when you press Download</span></div>
+
+    <span class="spacer"></span>
+
+    <div id="statusText" class="status-text">Ready. Paste a link above to begin.</div>
+    <div class="progress" id="overall" hidden><div></div></div>
+    <button id="downloadAll" class="btn primary wide">Download…</button>
+    <div class="side-buttons">
+      <button id="pause" class="btn" hidden>Pause</button>
+      <button id="resume" class="btn primary" hidden>Resume</button>
+      <button id="retry" class="btn" hidden>Try failed again</button>
+    </div>
+  </aside>
+</div>
+
+<dialog id="folderAsk" class="ask">
+  <h3>Save into the same folder as last time?</h3>
+  <p>Last time the videos went into <b id="folderAskName"></b>. If Chrome asks, choose “Allow on every visit” and it won't ask again for that folder.</p>
+  <div class="ask-buttons">
+    <button id="folderCancel" class="btn">Cancel</button>
+    <button id="folderOther" class="btn">Choose another folder…</button>
+    <button id="folderSame" class="btn primary" autofocus>Use last folder</button>
+  </div>
+</dialog>
+
+<script src="find.js"></script>
+<script src="folder-store.js"></script>
+<script src="grabber.js"></script>
+</body>
+</html>

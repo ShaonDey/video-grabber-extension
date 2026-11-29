@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Video Grabber</title>
+<link rel="stylesheet" href="popup.css">
+<script src="look.js"></script>
+</head>
+<body class="popup">
+<header class="top">
+  <img src="icons/icon48.png" alt=""><b>Video Grabber</b>
+  <span class="credit">by <a href="https://github.com/ShaonDey" target="_blank" rel="noopener">Shaon Dey</a></span>
+  <span class="spacer"></span>
+  <button id="look" class="look" title="Switch to the light look"><i></i></button>
+</header>
+
+<div class="body">
+  <main class="left">
+    <div class="card">
+      <div class="thumb"><i></i></div>
+      <div class="grow">
+        <div id="title" class="title">…</div>
+        <div id="sub" class="sub">Looking for videos…</div>
+      </div>
+    </div>
+    <div id="cols" class="cols" hidden><input type="checkbox" id="selectAll" class="pick" title="Tick or untick all"><span>Name</span><span class="s">Size</span></div>
+    <div id="rows" class="rows"></div>
+    <div id="empty" class="empty" hidden></div>
+  </main>
+
+  <aside class="side">
+    <button id="openTab" class="btn wide" title="Open the Video Grabber page in a new tab">Open</button>
+    <h4>Selected</h4>
+    <div><span class="big-num" id="selCount">0</span> <span class="muted" id="selOf">of 0</span></div>
+
+    <h4>Quick pick</h4>
+    <div class="chips">
+      <button class="chip" id="pickAll" title="Tick every video">All</button>
+      <button class="chip" id="pickNone" title="Untick every video">None</button>
+      <button class="chip" id="pickNew" title="Tick the videos that aren't in your folder yet">Not downloaded yet</button>
+      <button class="chip" id="pickRange" title="Tick a range of episodes">Episodes…</button>
+    </div>
+    <div id="rangeBox" class="range" hidden>
+      <label>From <input id="rangeFrom" type="number" min="1" value="1"></label>
+      <label>to <input id="rangeTo" type="number" min="1" value="1"></label>
+      <button id="rangeGo" class="btn small primary">Tick</button>
+    </div>
+
+    <h4>Save into</h4>
+    <div id="folderLine" class="folder-line"><span class="fold"></span><span id="folderName">Chosen when you press Download</span></div>
+    <button id="changeFolder" class="link-btn">Change folder…</button>
+
+    <span class="spacer"></span>
+
+    <div id="message" class="message" hidden></div>
+    <div id="statusText" class="status-text"></div>
+    <div class="progress" id="overall" hidden><div></div></div>
+    <button id="download" class="btn primary wide">Download</button>
+    <div class="side-buttons">
+      <button id="pause" class="btn" hidden>Pause</button>
+      <button id="resume" class="btn primary" hidden>Resume</button>
+      <button id="retry" class="btn" hidden>Try failed again</button>
+    </div>
+  </aside>
+</div>
+
+<script src="find.js"></script>
+<script src="folder-store.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

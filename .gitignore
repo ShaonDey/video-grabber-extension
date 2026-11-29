@@ -1,0 +1,23 @@
+# macOS / Windows / Linux clutter
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+Desktop.ini
+*~
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Packaged builds of the extension (make them from the source when needed)
+*.zip
+*.crx
+
+# Private key Chrome creates when packing the extension: never share or commit it
+*.pem
+
+# Logs and temporary files
+*.log
+tmp/
