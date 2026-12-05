@@ -51,7 +51,7 @@ async function findVideos(link) {
     if (!resp.ok) throw new Error(`The site answered with error ${resp.status}.`);
     finalUrl = resp.url || link;
     const ctype = (resp.headers.get("content-type") || "").toLowerCase();
-    if (ctype.startsWith("video/") || (isVideoUrl(new URL(finalUrl)) && !ctype.includes("html"))) {
+    if (ctype.startsWith("video/") || (isWantedUrl(new URL(finalUrl)) && !ctype.includes("html"))) {
       resp.body && resp.body.cancel();
       const u = new URL(finalUrl);
       return {

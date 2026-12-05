@@ -21,3 +21,12 @@ Desktop.ini
 # Logs and temporary files
 *.log
 tmp/
+
+# AI Tools
+/docs/
+/openspec/
+/graphify-out/
+/.superpowers/
+/CLAUDE.local.md
+/.claude/settings.local.json
+/.claude/worktrees/
