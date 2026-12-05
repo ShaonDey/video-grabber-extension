@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Video Grabber",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Downloads every video file on a page, one by one, into a folder you choose.",
   "minimum_chrome_version": "116",
   "action": {

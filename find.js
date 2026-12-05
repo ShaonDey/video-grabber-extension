@@ -1,13 +1,15 @@
-// Shared by the pop-up and the Video Grabber tab: recognising video links in a page's HTML,
+// Shared by the pop-up and the Video Grabber tab: recognising video and subtitle links in a page's HTML,
 // turning addresses into readable names, and (at the end) the small helpers both screens use.
 // Nothing here downloads anything.
 
-const VIDEO_EXT = ["mp4", "mkv", "webm", "avi", "mov", "m4v", "wmv", "flv", "mpg", "mpeg", "ts", "m2ts", "3gp", "ogv", "vob", "divx", "rmvb"];
+// VIDEO_EXTENSIONS and SUBTITLE_EXTENSIONS live in extensions.js, which is loaded first.
+const WANTED_EXTENSIONS = new Set([...VIDEO_EXTENSIONS, ...SUBTITLE_EXTENSIONS]);
 
-function isVideoUrl(u) {
+// True when the address ends in a video or subtitle file name.
+function isWantedUrl(u) {
   const last = u.pathname.toLowerCase().split("/").pop() || "";
   const dot = last.lastIndexOf(".");
-  return dot > 0 && VIDEO_EXT.includes(last.slice(dot + 1));
+  return dot > 0 && WANTED_EXTENSIONS.has(last.slice(dot + 1));
 }
 
 function sanitize(name) {
@@ -85,7 +87,7 @@ function extractVideos(html, baseUrl) {
     if (!raw || raw.startsWith("#") || raw.startsWith("javascript:")) return;
     let u;
     try { u = new URL(raw, base); } catch (_) { return; }
-    if (!/^https?:$/.test(u.protocol) || !isVideoUrl(u)) return;
+    if (!/^https?:$/.test(u.protocol) || !isWantedUrl(u)) return;
     u.hash = "";
     if (seen.has(u.href)) return;
     seen.add(u.href);
